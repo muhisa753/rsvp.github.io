@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RSVP Ucapan</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f5f2ee;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .rsvp-box{
+      width:100%;
+      max-width:550px;
+      background:rgba(255,255,255,0.4);
+      padding:25px;
+      border-radius:10px;
+      backdrop-filter: blur(3px);
+    }
+
+    .title{
+      text-align:center;
+      font-size:32px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .ucapan-count{
+      text-align:center;
+      font-size:18px;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .divider{
+      border:none;
+      border-top:1px solid #d6d6d6;
+      margin-bottom:25px;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      padding:15px;
+      border:1px solid #d9d9d9;
+      border-radius:6px;
+      font-size:18px;
+      background:#fff;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:120px;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#c0c0c0;
+    }
+
+    .char-count{
+      text-align:right;
+      color:#9aa0b3;
+      margin-top:5px;
+      font-size:14px;
+    }
+
+    .btn-area{
+      display:flex;
+      justify-content:flex-end;
+    }
+
+    button{
+      background:#000;
+      color:#fff;
+      border:none;
+      padding:14px 35px;
+      border-radius:5px;
+      font-size:20px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#333;
+    }
+
+    .message-list{
+      margin-top:30px;
+    }
+
+    .message-item{
+      background:#fff;
+      padding:15px;
+      border-radius:8px;
+      margin-bottom:15px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .message-item h4{
+      margin-bottom:5px;
+    }
+
+    .status{
+      font-size:14px;
+      color:#666;
+      margin-bottom:10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rsvp-box">
+
+    <div class="ucapan-count">
+      💬 <span id="totalUcapan">0</span> Ucapan
+    </div>
+
+    <hr class="divider">
+
+    <div class="form-group">
+      <input type="text" id="nama" placeholder="Nama Anda">
+    </div>
+
+    <div class="form-group">
+      <select id="kehadiran">
+        <option value="">Konfirmasi Kehadiran</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <textarea 
+        id="ucapan" 
+        maxlength="300"
+        placeholder="Tulis ucapan"></textarea>
+
+      <div class="char-count">
+        <span id="charCount">300</span>
+      </div>
+    </div>
+
+    <div class="btn-area">
+      <button onclick="kirimUcapan()">Kirim</button>
+    </div>
+
+    <div class="message-list" id="messageList"></div>
+
+  </div>
+
+  <script>
+    const ucapanInput = document.getElementById("ucapan");
+    const charCount = document.getElementById("charCount");
+
+    ucapanInput.addEventListener("input", () => {
+      const sisa = 300 - ucapanInput.value.length;
+      charCount.textContent = sisa;
+    });
+
+    function kirimUcapan() {
+      const nama = document.getElementById("nama").value;
+      const kehadiran = document.getElementById("kehadiran").value;
+      const ucapan = document.getElementById("ucapan").value;
+
+      if(nama === "" || kehadiran === "" || ucapan === ""){
+        alert("Semua field wajib diisi!");
+        return;
+      }
+
+      const list = document.getElementById("messageList");
+
+      const item = document.createElement("div");
+      item.classList.add("message-item");
+
+      item.innerHTML = `
+        <h4>${nama}</h4>
+        <div class="status">${kehadiran}</div>
+        <p>${ucapan}</p>
+      `;
+
+      list.prepend(item);
+
+      // Update jumlah ucapan
+      const total = document.querySelectorAll(".message-item").length;
+      document.getElementById("totalUcapan").textContent = total;
+
+      // Reset form
+      document.getElementById("nama").value = "";
+      document.getElementById("kehadiran").value = "";
+      document.getElementById("ucapan").value = "";
+      charCount.textContent = "300";
+    }
+  </script>
+
+</body>
+</html>
